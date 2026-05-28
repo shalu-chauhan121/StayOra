@@ -5,7 +5,7 @@ const Review=require('../models/reviews');
 const wrapasync=require('../utils/wrapAsync');
 const ExpressError=require('../utils/ExpressError');
 const {isLoggedIn, isOwner} = require('../middleware');
-// const ListingController = require('../controller/listings');
+const ListingController = require('../controller/listings');
 const multer  = require('multer');
 // const {storage,cloudinary}=require("../cloudconfig.js");
 
