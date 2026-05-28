@@ -5,27 +5,12 @@ const Review=require('../models/reviews');
 const wrapasync=require('../utils/wrapAsync');
 const ExpressError=require('../utils/ExpressError');
 const {isLoggedIn, isOwner} = require('../middleware');
-const ListingController = require('../controller/listings');
+// const ListingController = require('../controller/listings');
 const multer  = require('multer');
-const {storage,cloudinary}=require("../cloudconfig.js");
+// const {storage,cloudinary}=require("../cloudconfig.js");
 
 const upload = multer({dest:'uploads/' });
 // const upload = multer({storage });
-
-router.get("/testCloud", async (req, res) => {
-    try {
-        const result = await cloudinary.uploader.upload(
-            "https://res.cloudinary.com/demo/image/upload/sample.jpg"
-        );
-
-        console.log(result);
-
-        res.send(result.secure_url);
-    } catch (err) {
-        console.log(err);
-        res.send(err.message);
-    }
-});
 
 router.route("/")
 .get(wrapasync(
