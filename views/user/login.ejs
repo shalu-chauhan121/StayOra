@@ -1,0 +1,20 @@
+ <%layout("layouts/boilerplate")%>
+
+ <body>
+   <div class="row mt-2 mb-2">
+      <div class="col-6 offset-3" >
+     <h3>Login to StayOra</h3>
+     <form class="needs-validation" method="post" action="/user/login" novalidate>
+      <div class="mb-3">
+      <label for="username" class="form-label">username</label>
+        <input type="text" name="username" class="form-control" required>
+        </div>
+       <div class="mb-3">
+         <label for="password" class="form-label">password</label>
+        <input type="password" name="password" class="form-control" required >
+      </div>
+        <button type="submit" class="btn btn-success">login</button>
+     </form>
+     </div>
+     </div>
+</body>

@@ -1,0 +1,117 @@
+<% layout("/layouts/boilerplate")%>
+
+<div class="filters">
+  <a href="/listings/select">
+  <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-fire"></i>
+    </div>
+    <p>Trending</p>
+  </div>
+</a>
+  <a href="/listings/select">
+  <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-bed"></i>
+    </div>
+    <p>Rooms</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+  <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-mountain-city"></i>
+    </div>
+    <p>Iconic-city</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+  <div class="filter">
+    <div class="icon">
+     <i class="fa-solid fa-mountain"></i>
+    </div>
+    <p>Mountains</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+   <div class="filter">
+    <div class="icon">
+    <i class="fa-brands fa-fort-awesome"></i>
+    </div>
+    <p>Castles</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+   <div class="filter">
+    <div class="icon">
+     <i class="fa-solid fa-person-swimming"></i>
+    </div>
+    <p>Amazing pools</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+   <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-tent"></i>
+    </div>
+    <p>Camping</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+   <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-cow"></i>
+    </div>
+    <p>Farms</p>
+  </div>
+  </a>
+  <a href="/listings/select">
+   <div class="filter">
+    <div class="icon">
+      <i class="fa-solid fa-ship"></i>
+    </div>
+    <p>Boats</p>
+  </div>
+  </a>
+  <div class="tax-toggler">
+    <div class="form-check form-switch form-check-reverse">
+      <input class="form-check-input" type="checkbox" id="switchCheckReverse">
+      <label class="form-check-label" for="switchCheckReverse">Display total after taxes</label>
+    </div>
+  </div>
+
+</div>
+
+    <div class="container">
+    <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-xsm-1">
+      <%for(let listing of listings){%>
+     <a href="/listings/<%=listing._id%>" class="listing-links">
+    <div class="card listing-card" style="width: 18rem;">
+  <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_img">
+  <div class="card-img-overlay"></div>
+  <div class="card-body">
+    <p class="card-text">
+        <b><%=listing.title%></b> <br>
+       &#8377; <%=listing.price.toLocaleString("en-IN")%>/night 
+       &nbsp; <span class="tax"> +18% gst</span>
+    </p>
+  </div>
+</div>
+</a>
+<%}%>
+</div>
+</div>
+
+<script>
+ let toggler = document.querySelector(".tax-toggler");
+let tax = document.querySelectorAll(".tax");
+
+toggler.addEventListener("click", () => {
+    for(let ele of tax){
+      if(ele.style.display==="inline"){
+        ele.style.display = "none";
+      }
+      else ele.style.display = "inline";
+    }
+});
+</script>
