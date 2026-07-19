@@ -349,10 +349,16 @@ const sampleListings = [
   },
 ];
 
+const path = require("path");
 
-if(process.env.NODE_ENV!="production"){
-    require('dotenv').config();
-}
+require("dotenv").config({
+  path: path.resolve(__dirname, "../.env"),
+});
+
+// if(process.env.NODE_ENV!="production"){
+  // require('dotenv').config();
+  
+// }
 const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 
  const mapToken=process.env.mapToken;
@@ -377,4 +383,3 @@ const initData = async () => {
 };
 
 module.exports = { initData };
-// module.exports = { data: sampleListings };

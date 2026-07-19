@@ -1,7 +1,15 @@
 <% layout("/layouts/boilerplate")%>
 
+<div class="hero">
+  <img src="/hero_img.jpg" alt="hero_img">
+      <div class="hero-content">
+        <h1>Every Stay, A New Story.</h1>
+        <p>Discover unique places around the world.</p>
+    </div>
+</div>
+
 <div class="filters">
-  <a href="/listings/select">
+  <a href="/listings">
   <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-fire"></i>
@@ -9,7 +17,7 @@
     <p>Trending</p>
   </div>
 </a>
-  <a href="/listings/select">
+  <a href="/listings">
   <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-bed"></i>
@@ -17,7 +25,7 @@
     <p>Rooms</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
   <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-mountain-city"></i>
@@ -25,7 +33,7 @@
     <p>Iconic-city</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
   <div class="filter">
     <div class="icon">
      <i class="fa-solid fa-mountain"></i>
@@ -33,7 +41,7 @@
     <p>Mountains</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
    <div class="filter">
     <div class="icon">
     <i class="fa-brands fa-fort-awesome"></i>
@@ -41,7 +49,7 @@
     <p>Castles</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
    <div class="filter">
     <div class="icon">
      <i class="fa-solid fa-person-swimming"></i>
@@ -49,7 +57,7 @@
     <p>Amazing pools</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
    <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-tent"></i>
@@ -57,7 +65,7 @@
     <p>Camping</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
    <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-cow"></i>
@@ -65,7 +73,7 @@
     <p>Farms</p>
   </div>
   </a>
-  <a href="/listings/select">
+  <a href="/listings">
    <div class="filter">
     <div class="icon">
       <i class="fa-solid fa-ship"></i>
@@ -87,7 +95,10 @@
       <%for(let listing of listings){%>
      <a href="/listings/<%=listing._id%>" class="listing-links">
     <div class="card listing-card" style="width: 18rem;">
-  <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_img">
+      <div card-img>
+        <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_img">
+          <i class="heart fa-regular fa-heart"></i>
+      </div>
   <div class="card-img-overlay"></div>
   <div class="card-body">
     <p class="card-text">

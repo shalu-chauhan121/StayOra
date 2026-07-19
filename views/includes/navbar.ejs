@@ -1,6 +1,9 @@
 <nav class="navbar navbar-expand-md  border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <div class="logo">
+    <a class="navbar-brand" href="/listings"><i class="fa-solid fa-mountain-city"></i></a>
+    <h3><a class="nav-link" href="/listings">StayOra</a></h3>
+    </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" >
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -13,13 +16,18 @@
         <button class="btn search-btn btn-outline-success" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
       </form>
         <div class="navbar-nav">
-          <a class="nav-link" href="/listings/new">Add new listing</a>
+          <a class="nav-link" href="/listings/new">Add Your Hut</a>
           <%if(!curUser){%>
         <a class="nav-link"  href="/user/signup"><b>Sign up</b></a>
         <a class="nav-link" href="/user/login"><b>Log in</b></a>
         <%}%>
         <%if(curUser){%>
-        <a class="nav-link" href="/user/logout"><b>Log out</b></a>
+          <div>
+            <a class="nav-link logout" href="/user/logout"><b>Log out</b></a>
+          </div>
+          <div class="user">
+          <%=curUser.username.slice(0,1).toUpperCase()%>
+         </div>
         <%}%>
       </div>
     </div>

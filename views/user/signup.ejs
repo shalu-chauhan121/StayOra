@@ -1,25 +1,40 @@
- <%layout("layouts/boilerplate")%>
+<%layout("layouts/boilerplate")%>
 
  <body>
-   <div class="row mt-2 mb-2">
-      <div class="col-6 offset-3" >
-     <h3>SignUp to StayOra</h3>
-     <form class="needs-validation" method="post" action="/user/signup" novalidate>
-      <div class="mb-3">
-      <label for="username" class="form-label">username</label>
-        <input type="text" name="username" class="form-control" required>
-        <div class="valid-feedback">Looks good</div>
-        </div>
-        <div class="mb-3">
-         <label for="email" class="form-label">email</label>
-        <input type="email" name="email" class="form-control" required >
+   <div class="login">
+    <div class="left-div">
+      <img src="/auth_img.jpg" alt="auth_img">
+      <div class="content">
+        <h3>Every Stay, A New Story</h3>
+        <p>Discover unique places around the world.</p>
       </div>
-       <div class="mb-3">
-         <label for="password" class="form-label">password</label>
-        <input type="password" name="password" class="form-control" required >
-      </div>
-        <button type="submit" class="btn add-btn">SignUp</button>
-     </form>
-     </div>
-     </div>
+    </div>
+    <divl class="right-div">
+        <div class="logo">
+          <i class="fa-solid fa-mountain-city"></i>
+            <span>StayOra</span>
+         </div>
+         <div class="note">
+          <h2><b>Welcome back</b></h2>
+          <p>Create an account to continue your journey</p>
+         </div>
+           <form class="needs-validation" method="post" action="/user/signup" novalidate>
+              <div class="mb-3">
+                <label for="username" class="form-label">username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+               </div>
+                <div class="mb-3">
+                <label for="email" class="form-label">email</label>
+                <input type="email" name="email" class="form-control" placeholder="Enter your email" required >
+                </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter password" required >
+              </div>
+                <button type="submit" class="btn btn-success">Sign Up</button>
+          </form>
+          <p class="signup-opt">Already have an account?<a href="/user/login">login</a></p>
+
+    </divl>
+   </div>
 </body>
